@@ -1,0 +1,48 @@
+
+[
+  {
+    "id": "project-01",
+    "name": "Bhagat Nutrition",
+    "image": "https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&fit=crop&w=1200&q=85",
+    "description": "A premium fitness nutrition e-commerce platform featuring supplement categories, product discovery, brand collections, secure shopping experiences and customer support.",
+    "link": "https://bhagatnutrition.in",
+    "tags": ["E-commerce", "Fitness", "Web Development"],
+    "featured": true
+  },
+  {
+    "id": "project-02",
+    "name": "Malik Fabrication",
+    "image": "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=85",
+    "description": "A professional web presence for a fabrication business, designed to showcase industrial services, build customer trust and generate business enquiries.",
+    "link": "https://malikfabrication.in",
+    "tags": ["Business Website", "Web Development", "UI Design"],
+    "featured": true
+  },
+  {
+    "id": "project-03",
+    "name": "ClareIT Digital Platform",
+    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85",
+    "description": "A modern digital platform focused on business solutions, clean user experiences, responsive interfaces and reliable software delivery.",
+    "link": "https://clareit.com",
+    "tags": ["Enterprise", "React", "Software Engineering"],
+    "featured": true
+  },
+  {
+    "id": "project-04",
+    "name": "FitForge",
+    "image": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85",
+    "description": "A fitness-focused digital experience built to deliver an engaging interface, modern visual design and a smooth user journey.",
+    "link": "https://fitorge.vercel.app/",
+    "tags": ["React", "Fitness", "Frontend Development"],
+    "featured": true
+  },
+  {
+    "id": "project-05",
+    "name": "LunaThreads",
+    "image": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85",
+    "description": "A modern fashion e-commerce experience featuring everyday and party outfits, elegant product presentation and a seamless online shopping journey.",
+    "link": "https://lunathreads-ecommerce-kwvfjhudk-sabirkhan97s-projects.vercel.app/",
+    "tags": ["E-commerce", "React", "Fashion", "UI Engineering"],
+    "featured": true
+  }
+]
