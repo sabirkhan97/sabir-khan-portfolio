@@ -65,3 +65,70 @@
     aspect-ratio: 1.5 / 1;
   }
 }
+
+.live-preview {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface, #171b24);
+}
+
+.preview-skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  overflow: hidden;
+  background: var(--surface, #171b24);
+  color: var(--text-muted, #9299a8);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.skeleton-shimmer {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255,255,255,0.07) 45%,
+    rgba(255,255,255,0.13) 50%,
+    rgba(255,255,255,0.07) 55%,
+    transparent 80%
+  );
+  animation: previewShimmer 1.6s infinite;
+}
+
+.preview-skeleton span {
+  position: relative;
+  z-index: 1;
+}
+
+.live-preview-frame {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.live-preview-frame.preview-loaded {
+  opacity: 1;
+}
+
+@keyframes previewShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none;
+  }
+
+  .live-preview-frame {
+    transition: none;
+  }
+}

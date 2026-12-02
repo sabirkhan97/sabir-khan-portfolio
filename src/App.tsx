@@ -17,8 +17,10 @@ type PortfolioProject = Project & {
 
 // Live website preview with existing project image fallback
 
+
 function ProjectPreview({ project }: { project: PortfolioProject }) {
   const [scale, setScale] = useState(0.3);
+  const [isLoaded, setIsLoaded] = useState(false);
   const previewRef = useRef<HTMLAnchorElement>(null);
 
   const showImage = project.previewMode === 'image';
@@ -56,16 +58,26 @@ function ProjectPreview({ project }: { project: PortfolioProject }) {
           loading="lazy"
         />
       ) : (
-        <iframe
-          className="live-preview-frame"
-          src={project.link}
-          title={`${project.name} website preview`}
-          loading="lazy"
-          tabIndex={-1}
-          aria-hidden="true"
-          referrerPolicy="strict-origin-when-cross-origin"
-          style={{ transform: `scale(${scale})` }}
-        />
+        <>
+          {!isLoaded && (
+            <div className="preview-skeleton">
+              <div className="skeleton-shimmer" />
+              <span>Loading website preview...</span>
+            </div>
+          )}
+
+          <iframe
+            className={`live-preview-frame ${isLoaded ? 'preview-loaded' : 'preview-loading'}`}
+            src={project.link}
+            title={`${project.name} website preview`}
+            loading="lazy"
+            tabIndex={-1}
+            aria-hidden="true"
+            referrerPolicy="strict-origin-when-cross-origin"
+            style={{ transform: `scale(${scale})` }}
+            onLoad={() => setIsLoaded(true)}
+          />
+        </>
       )}
 
       <span className="live-preview-label">
@@ -78,6 +90,7 @@ function ProjectPreview({ project }: { project: PortfolioProject }) {
     </a>
   );
 }
+
 
 
 export default function App() {
