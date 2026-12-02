@@ -7,7 +7,8 @@
     "description": "A premium fitness nutrition e-commerce platform featuring supplement categories, product discovery, brand collections, secure shopping experiences and customer support.",
     "link": "https://bhagatnutrition.in",
     "tags": ["E-commerce", "Fitness", "Web Development"],
-    "featured": true
+    "featured": true,
+    "previewMode": "image"
   },
   {
     "id": "project-02",
@@ -16,7 +17,8 @@
     "description": "A professional web presence for a fabrication business, designed to showcase industrial services, build customer trust and generate business enquiries.",
     "link": "https://malikfabrication.in",
     "tags": ["Business Website", "Web Development", "UI Design"],
-    "featured": true
+    "featured": true,
+    "previewMode": "image"
   },
   {
     "id": "project-03",
@@ -25,7 +27,8 @@
     "description": "A modern digital platform focused on business solutions, clean user experiences, responsive interfaces and reliable software delivery.",
     "link": "https://clareit.com",
     "tags": ["Enterprise", "React", "Software Engineering"],
-    "featured": true
+    "featured": true,
+    "previewMode": "image"
   },
   {
     "id": "project-04",
@@ -34,7 +37,8 @@
     "description": "A fitness-focused digital experience built to deliver an engaging interface, modern visual design and a smooth user journey.",
     "link": "https://fitorge.vercel.app/",
     "tags": ["React", "Fitness", "Frontend Development"],
-    "featured": true
+    "featured": true,
+    "previewMode": "image"
   },
   {
     "id": "project-05",
@@ -43,7 +47,8 @@
     "description": "A modern fashion e-commerce experience featuring everyday and party outfits, elegant product presentation and a seamless online shopping journey.",
     "link": "https://lunathreads-ecommerce-kwvfjhudk-sabirkhan97s-projects.vercel.app/",
     "tags": ["E-commerce", "React", "Fashion", "UI Engineering"],
-    "featured": true
+    "featured": true,
+    "previewMode": "image"
   },{
   "id": "project-06",
   "name": "New Dream Property",
@@ -56,7 +61,8 @@
     "Web Development",
     "UI Design"
   ],
-  "featured": true
+  "featured": true,
+  "previewMode": "image"
 },{
   "id": "project-07",
   "name": "Bulk Mailer",
@@ -70,6 +76,7 @@
     "Bulk Mailing",
     "Web Development"
   ],
-  "featured": true
+  "featured": true,
+  "previewMode": "image"
 }
 ]
