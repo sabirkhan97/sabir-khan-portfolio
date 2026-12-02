@@ -18,7 +18,7 @@
     "link": "https://malikfabrication.in",
     "tags": ["Business Website", "Web Development", "UI Design"],
     "featured": true,
-    "previewMode": "image"
+    "previewMode": "iframe"
   },
   {
     "id": "project-03",
@@ -28,7 +28,7 @@
     "link": "https://clareit.com",
     "tags": ["Enterprise", "React", "Software Engineering"],
     "featured": true,
-    "previewMode": "image"
+    "previewMode": "iframe"
   },
   {
     "id": "project-04",
@@ -38,7 +38,7 @@
     "link": "https://fitorge.vercel.app/",
     "tags": ["React", "Fitness", "Frontend Development"],
     "featured": true,
-    "previewMode": "image"
+    "previewMode": "iframe"
   },
   {
     "id": "project-05",
@@ -48,7 +48,7 @@
     "link": "https://lunathreads-ecommerce-kwvfjhudk-sabirkhan97s-projects.vercel.app/",
     "tags": ["E-commerce", "React", "Fashion", "UI Engineering"],
     "featured": true,
-    "previewMode": "image"
+    "previewMode": "iframe"
   },{
   "id": "project-06",
   "name": "New Dream Property",
@@ -62,7 +62,7 @@
     "UI Design"
   ],
   "featured": true,
-  "previewMode": "image"
+  "previewMode": "iframe"
 },{
   "id": "project-07",
   "name": "Bulk Mailer",

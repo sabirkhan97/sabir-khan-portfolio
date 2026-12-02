@@ -16,13 +16,12 @@ type PortfolioProject = Project & {
 };
 
 // Live website preview with existing project image fallback
-function ProjectPreview({ project }: { project: PortfolioProject }) {
-  const [showImage, setShowImage] = useState(
-    project.previewMode === 'image'
-  );
 
+function ProjectPreview({ project }: { project: PortfolioProject }) {
   const [scale, setScale] = useState(0.3);
   const previewRef = useRef<HTMLAnchorElement>(null);
+
+  const showImage = project.previewMode === 'image';
 
   useEffect(() => {
     const element = previewRef.current;
@@ -66,7 +65,6 @@ function ProjectPreview({ project }: { project: PortfolioProject }) {
           aria-hidden="true"
           referrerPolicy="strict-origin-when-cross-origin"
           style={{ transform: `scale(${scale})` }}
-          onError={() => setShowImage(true)}
         />
       )}
 
@@ -80,6 +78,7 @@ function ProjectPreview({ project }: { project: PortfolioProject }) {
     </a>
   );
 }
+
 
 export default function App() {
   const [projects, setProjects] = useState<PortfolioProject[]>([]);
