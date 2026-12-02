@@ -29,7 +29,7 @@
   },
   {
     "id": "project-04",
-    "name": "FitForge",
+    "name": "Fitorge",
     "image": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85",
     "description": "A fitness-focused digital experience built to deliver an engaging interface, modern visual design and a smooth user journey.",
     "link": "https://fitorge.vercel.app/",
@@ -44,5 +44,32 @@
     "link": "https://lunathreads-ecommerce-kwvfjhudk-sabirkhan97s-projects.vercel.app/",
     "tags": ["E-commerce", "React", "Fashion", "UI Engineering"],
     "featured": true
-  }
+  },{
+  "id": "project-06",
+  "name": "New Dream Property",
+  "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&q=80",
+  "description": "A professional real estate platform focused on property discovery in Gurugram, featuring residential and commercial property listings, premium real estate opportunities and an intuitive experience for connecting buyers with their dream properties.",
+  "link": "https://newdreamproperty.vercel.app/",
+  "tags": [
+    "Real Estate",
+    "Property Listings",
+    "Web Development",
+    "UI Design"
+  ],
+  "featured": true
+},{
+  "id": "project-07",
+  "name": "Bulk Mailer",
+  "image": "https://images.unsplash.com/photo-1596526131083-e8c633c948d2?auto=format&fit=crop&w=1200&q=85",
+  "description": "A full-stack bulk email management platform designed to simplify large-scale email communication. Features include bulk email sending, recipient management, Excel and CSV file uploads, email templates, secure authentication and streamlined email campaign management.",
+  "link": "https://bulk-mailer-lvu0a0xb2-sabirkhan97s-projects.vercel.app/",
+  "tags": [
+    "Full Stack",
+    "React",
+    "Email Automation",
+    "Bulk Mailing",
+    "Web Development"
+  ],
+  "featured": true
+}
 ]

@@ -145,9 +145,27 @@ export default function App() {
             <div className="projects-grid">
               {projects.map((project, index) => (
                 <article className="project-card" key={project.id}>
-                  <a className="project-image" href={project.link} target="_blank" rel="noreferrer" aria-label={`View ${project.name}`}>
-                    <img src={project.image} alt={project.name} loading="lazy" />
-                    <span className="project-open"><ArrowUpRight size={19} /></span>
+                  <a
+                    className="project-image live-preview"
+                    href={project.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Visit ${project.name}`}
+                  >
+                    <iframe
+                      src={project.link}
+                      title={`${project.name} live website preview`}
+                      loading="lazy"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                    />
+
+                    <span className="preview-overlay">
+                      <span>LIVE WEBSITE PREVIEW</span>
+                      <span className="project-open">
+                        <ArrowUpRight size={19} />
+                      </span>
+                    </span>
                   </a>
                   <div className="project-meta"><span>PROJECT {String(index + 1).padStart(2, '0')}</span><span>{project.tags?.slice(0, 2).join(' · ')}</span></div>
                   <div className="project-title-row"><h3>{project.name}</h3><a href={project.link} target="_blank" rel="noreferrer" aria-label={`Open ${project.name}`}><ArrowUpRight size={19} /></a></div>
