@@ -1,92 +1,209 @@
+/* ==========================================================================
+   LIVE WEBSITE PREVIEW  v2
+   Browser-framed, lazily loaded, auto-scaled desktop preview for project cards.
+   Works with the existing light/dark theme (html[data-theme]).
+   Import AFTER styles.css (and after animations.css if you use it).
+   ========================================================================== */
 
-/* =========================================
-   LIVE WEBSITE PREVIEW
-   Desktop website scaled inside project card
-========================================= */
+.live-preview {
+  --lp-bg: #eef1f6;
+  --lp-chrome: #f6f8fb;
+  --lp-chrome-text: #7b8798;
+  --lp-border: #e1e7f0;
+  --lp-accent: #4776d0;
+  --lp-live: #3fae7a;
+  --lp-shadow: 0 1px 2px #1b2b440d, 0 12px 32px -12px #1b2b4426;
+  --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"] .live-preview {
+  --lp-bg: #1a2230;
+  --lp-chrome: #202a38;
+  --lp-chrome-text: #94a1b3;
+  --lp-border: #2f3a4b;
+  --lp-accent: #91b0ff;
+  --lp-live: #6fd7a5;
+  --lp-shadow: 0 1px 2px #0006, 0 16px 40px -14px #000a;
+}
+
+/* ---------- Card shell ---------- */
 
 .project-image.live-preview {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  height: 260px;
+  height: 280px;
   overflow: hidden;
   isolation: isolate;
-  background: #eef1f5;
-  border-radius: 7px;
+  border: 1px solid var(--lp-border);
+  border-radius: 10px;
+  background: var(--lp-bg);
+  box-shadow: var(--lp-shadow);
+  transform: translateZ(0);
+  transition: transform 0.5s var(--lp-ease), box-shadow 0.5s var(--lp-ease),
+    border-color 0.3s;
 }
 
-.project-image.live-preview .live-preview-frame {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 1440px;
-  height: 900px;
-  max-width: none;
-  display: block;
-  border: 0;
+.project-image.live-preview:focus-visible {
+  outline: 2px solid var(--lp-accent);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-image.live-preview:hover {
+    transform: translateY(-4px);
+    border-color: var(--lp-accent);
+    box-shadow: 0 2px 4px #1b2b4410, 0 26px 48px -16px #1b2b4440;
+  }
+}
+
+/* ---------- Browser chrome ---------- */
+
+.lp-chrome {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  background: var(--lp-chrome);
+  border-bottom: 1px solid var(--lp-border);
+}
+
+.lp-dots {
+  display: flex;
+  gap: 5px;
+}
+.lp-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lp-border);
+}
+.lp-dots i:nth-child(1) { background: #ff6b64; }
+.lp-dots i:nth-child(2) { background: #ffbd44; }
+.lp-dots i:nth-child(3) { background: #3fc664; }
+
+.lp-url {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  padding: 0 10px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--lp-border) 55%, transparent);
+  color: var(--lp-chrome-text);
+  font: 500 10px/1 'DM Sans', system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 8px/1 'DM Sans', system-ui, sans-serif;
+  letter-spacing: 1.2px;
+  color: var(--lp-chrome-text);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lp-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lp-chrome-text);
+}
+.lp-status[data-state="live"] { color: var(--lp-live); }
+.lp-status[data-state="live"]::before {
+  background: var(--lp-live);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--lp-live) 60%, transparent);
+  animation: lpPulse 2.2s ease-out infinite;
+}
+.lp-status[data-state="loading"]::before {
+  background: var(--lp-accent);
+  animation: lpBlink 1s steps(1) infinite;
+}
+
+/* ---------- Viewport ---------- */
+
+.lp-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
   background: #fff;
-  transform-origin: top left;
-  pointer-events: none;
 }
 
-.project-image.live-preview .live-preview-image {
+/* poster image (also the fallback) */
+.live-preview .live-preview-image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
+  transition: opacity 0.7s var(--lp-ease), transform 0.7s var(--lp-ease);
 }
-
-.project-image.live-preview .live-preview-label {
-  position: absolute;
-  z-index: 3;
-  top: 12px;
-  left: 12px;
-  padding: 6px 9px;
-  border-radius: 4px;
-  background: rgba(20, 30, 48, 0.86);
-  color: #fff;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  line-height: 1;
+.lp-viewport[data-state="live"] .live-preview-image {
+  opacity: 0;
+  transform: scale(1.02);
   pointer-events: none;
 }
-
-.project-image.live-preview .project-open {
-  position: absolute;
-  z-index: 3;
-  top: 12px;
-  right: 12px;
-}
-
-@media (max-width: 650px) {
-  .project-image.live-preview {
-    height: auto;
-    aspect-ratio: 1.5 / 1;
+@media (hover: hover) and (pointer: fine) {
+  .project-image.live-preview:hover .live-preview-image:not([hidden]) {
+    transform: scale(1.03);
   }
 }
 
-.live-preview {
-  position: relative;
-  overflow: hidden;
-  background: var(--surface, #171b24);
+/* the live iframe, rendered at 1440px and scaled down */
+.project-image.live-preview .live-preview-frame {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 2;
+  width: 1440px;
+  max-width: none;
+  border: 0;
+  display: block;
+  background: #fff;
+  transform-origin: top left;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
 }
+.project-image.live-preview .live-preview-frame.preview-loaded { opacity: 1; }
+
+/* ---------- Skeleton ---------- */
 
 .preview-skeleton {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 4;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
   overflow: hidden;
-  background: var(--surface, #171b24);
-  color: var(--text-muted, #9299a8);
-  font-size: 12px;
-  letter-spacing: 0.08em;
+  background: var(--lp-bg);
+  color: var(--lp-chrome-text);
+  font: 600 10px/1 'DM Sans', system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: opacity 0.4s ease, visibility 0.4s;
 }
+.preview-skeleton[data-hidden="true"] { opacity: 0; visibility: hidden; }
+.preview-skeleton span { position: relative; z-index: 1; }
 
 .skeleton-shimmer {
   position: absolute;
@@ -95,40 +212,112 @@
   background: linear-gradient(
     100deg,
     transparent 20%,
-    rgba(255,255,255,0.07) 45%,
-    rgba(255,255,255,0.13) 50%,
-    rgba(255,255,255,0.07) 55%,
+    color-mix(in srgb, var(--lp-accent) 10%, transparent) 50%,
     transparent 80%
   );
-  animation: previewShimmer 1.6s infinite;
+  animation: previewShimmer 1.6s ease-in-out infinite;
 }
 
-.preview-skeleton span {
+.lp-spinner {
   position: relative;
   z-index: 1;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--lp-border);
+  border-top-color: var(--lp-accent);
+  animation: lpSpin 0.8s linear infinite;
 }
 
-.live-preview-frame {
+/* ---------- Overlay: hover gradient + open button ---------- */
+
+.lp-overlay {
+  position: absolute;
+  inset: 30px 0 0 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 55%, #0b122055);
   opacity: 0;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.4s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-image.live-preview:hover .lp-overlay { opacity: 1; }
 }
 
-.live-preview-frame.preview-loaded {
-  opacity: 1;
+.project-image.live-preview .live-preview-label {
+  position: absolute;
+  z-index: 6;
+  left: 12px;
+  bottom: 12px;
+  padding: 6px 9px;
+  border-radius: 5px;
+  background: #141e30db;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font: 700 9px/1 'DM Sans', system-ui, sans-serif;
+  letter-spacing: 1px;
+  pointer-events: none;
 }
 
-@keyframes previewShimmer {
-  100% {
-    transform: translateX(100%);
+.project-image.live-preview .project-open {
+  position: absolute;
+  z-index: 6;
+  right: 12px;
+  bottom: 12px;
+  top: auto;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--lp-accent);
+  box-shadow: 0 4px 14px #0b122040;
+  transition: transform 0.35s var(--lp-ease), background 0.25s, color 0.25s;
+}
+:root[data-theme="dark"] .project-image.live-preview .project-open {
+  background: #202a38;
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-image.live-preview:hover .project-open {
+    transform: translate(2px, -2px) scale(1.08);
+    background: var(--lp-accent);
+    color: #fff;
   }
 }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 850px) {
+  .project-image.live-preview { height: 250px; }
+}
+@media (max-width: 650px) {
+  .project-image.live-preview {
+    height: auto;
+    aspect-ratio: 1.45 / 1;
+  }
+  .lp-status { display: none; }
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes previewShimmer { 100% { transform: translateX(100%); } }
+@keyframes lpSpin { to { transform: rotate(360deg); } }
+@keyframes lpBlink { 50% { opacity: 0.25; } }
+@keyframes lpPulse {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lp-live) 55%, transparent); }
+  100% { box-shadow: 0 0 0 7px transparent; }
+}
+
+/* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .skeleton-shimmer {
-    animation: none;
-  }
-
-  .live-preview-frame {
-    transition: none;
-  }
+  .skeleton-shimmer,
+  .lp-spinner,
+  .lp-status::before { animation: none !important; }
+  .project-image.live-preview,
+  .live-preview .live-preview-image,
+  .live-preview-frame,
+  .project-open { transition: none !important; }
 }
