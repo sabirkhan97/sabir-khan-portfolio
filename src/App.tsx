@@ -262,24 +262,21 @@ export default function App() {
             </div>
           </div>
 
-         
-<div className="hero-art hero-profile">
-  <img
-    src="/profile/WhatsApp Image 2026-12-10 at 11.53.47 AM.jpeg"
-    alt="Sabir Khan - Software Engineer"
-    className="hero-profile-image"
-    fetchPriority="high"
-  />
-
-  <div className="profile-tag">
-    <span className="profile-dot" />
-    Software Engineer
-  </div>
-
-  <span className="profile-caption">
-    SABIR KHAN · PORTFOLIO
-  </span>
-</div>
+          <div className="hero-art" aria-label="Sabir Khan monogram">
+            <div className="art-topline">
+              <span>PORTFOLIO / 2026</span>
+              <span>01 — 04</span>
+            </div>
+            <div className="monogram-card">
+              <div className="monogram-grid" />
+              <span className="monogram">SK<span>.</span></span>
+              <span className="monogram-caption">SOFTWARE ENGINEER</span>
+            </div>
+            <div className="art-bottomline">
+              <span>BASED IN INDIA</span>
+              <span>SCROLL TO EXPLORE <ArrowDown size={13} /></span>
+            </div>
+          </div>
 
         </section>
 
